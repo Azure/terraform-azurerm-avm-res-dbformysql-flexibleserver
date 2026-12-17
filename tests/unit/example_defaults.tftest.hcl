@@ -1,14 +1,13 @@
 mock_provider "azapi" {
   mock_data "azapi_client_config" {
     defaults = {
+      subscription_id          = "00000000-0000-0000-0000-000000000000"
       subscription_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000"
     }
   }
 }
 
 mock_provider "azurerm" {}
-
-mock_provider "local" {}
 
 mock_provider "random" {
   mock_resource "random_password" {
@@ -26,7 +25,6 @@ run "default_example_mysql_version" {
   providers = {
     azapi   = azapi
     azurerm = azurerm
-    local   = local
     random  = random
     time    = time
   }
