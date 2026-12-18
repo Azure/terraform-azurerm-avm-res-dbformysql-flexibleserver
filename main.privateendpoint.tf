@@ -16,7 +16,7 @@ resource "azurerm_private_endpoint" "this_managed_dns_zone_groups" {
     is_manual_connection           = false
     name                           = each.value.private_service_connection_name != null ? each.value.private_service_connection_name : "pse-${var.name}"
     private_connection_resource_id = azurerm_mysql_flexible_server.this.id
-    subresource_names              = [each.value.subresource_name]
+    subresource_names              = [coalesce(each.value.subresource_name, "mysqlServer")]
   }
 
   dynamic "ip_configuration" {
@@ -25,8 +25,8 @@ resource "azurerm_private_endpoint" "this_managed_dns_zone_groups" {
     content {
       name               = ip_configuration.value.name
       private_ip_address = ip_configuration.value.private_ip_address
-      member_name        = each.value.subresource_name
-      subresource_name   = each.value.subresource_name
+      member_name        = coalesce(ip_configuration.value.member_name, each.value.subresource_name, "mysqlServer")
+      subresource_name   = coalesce(each.value.subresource_name, "mysqlServer")
     }
   }
 
@@ -58,7 +58,7 @@ resource "azurerm_private_endpoint" "this_unmanaged_dns_zone_groups" {
     is_manual_connection           = false
     name                           = each.value.private_service_connection_name != null ? each.value.private_service_connection_name : "pse-${var.name}"
     private_connection_resource_id = azurerm_mysql_flexible_server.this.id
-    subresource_names              = [each.value.subresource_name]
+    subresource_names              = [coalesce(each.value.subresource_name, "mysqlServer")]
   }
 
   dynamic "ip_configuration" {
@@ -67,8 +67,8 @@ resource "azurerm_private_endpoint" "this_unmanaged_dns_zone_groups" {
     content {
       name               = ip_configuration.value.name
       private_ip_address = ip_configuration.value.private_ip_address
-      member_name        = each.value.subresource_name
-      subresource_name   = each.value.subresource_name
+      member_name        = coalesce(ip_configuration.value.member_name, each.value.subresource_name, "mysqlServer")
+      subresource_name   = coalesce(each.value.subresource_name, "mysqlServer")
     }
   }
 
@@ -90,5 +90,5 @@ resource "azurerm_private_endpoint_application_security_group_association" "this
   for_each = local.private_endpoint_application_security_group_associations
 
   application_security_group_id = each.value.asg_resource_id
-  private_endpoint_id           = azurerm_private_endpoint.this_managed_dns_zone_groups[each.value.pe_key].id
+  private_endpoint_id           = var.private_endpoints_manage_dns_zone_group ? azurerm_private_endpoint.this_managed_dns_zone_groups[each.value.pe_key].id : azurerm_private_endpoint.this_unmanaged_dns_zone_groups[each.value.pe_key].id
 }
