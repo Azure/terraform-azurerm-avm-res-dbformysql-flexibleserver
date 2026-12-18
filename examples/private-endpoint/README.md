@@ -6,7 +6,7 @@ This example shows how to deploy the module with a private endpoint connection.
 
 ```hcl
 terraform {
-  required_version = "~> 1.0"
+  required_version = ">= 1.11.1, < 2.0"
 
   required_providers {
     azurerm = {
@@ -129,7 +129,7 @@ module "mysql_server" {
 
 The following requirements are needed by this module:
 
-- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (~> 1.0)
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.11.1, < 2.0)
 
 - <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (~> 4.0)
 

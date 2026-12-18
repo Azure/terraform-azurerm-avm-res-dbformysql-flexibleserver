@@ -1,5 +1,5 @@
 terraform {
-  required_version = "~> 1.0"
+  required_version = ">= 1.11.1, < 2.0"
 
   required_providers {
     # tflint-ignore: terraform_unused_required_providers
